@@ -13,5 +13,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let port: u16 = std::env::var("PORT").unwrap_or_else(|_| "3000".to_string()).parse().expect("PORT must be a valid u16");
 
+    let pool = sqlx::postgres::PgPoolOptions::new().max_connections(10).connect(&database_url).await?;
+
+    sqlx::query("SELECT 1").execute(&pool).await?;
+
     Ok(())
 }
