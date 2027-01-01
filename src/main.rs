@@ -7,7 +7,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
    let filter = EnvFilter::try_from_default_env().unwrap_or_else(|_| "info,auth_service_rs=debug".into());
 
-   let database_url =  std::env::var("DATABASE_URL");
+   tracing_subscriber::fmt().with_env_filter(filter).init();
+
+   let database_url =  std::env::var("DATABASE_URL").expect("DATABASE_URL must be set in .env");
 
     std::env::var("PORT").unwrap_or_else(op).parse::<u16>().expect("PORT must be a valid u16");
 }
