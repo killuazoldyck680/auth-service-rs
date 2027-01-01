@@ -42,6 +42,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
    let addr =  std::net::SocketAddr::from(([0, 0, 0, 0], port));
 
+    tracing::info!(%addr, "starting auth-service-rs");
+
    let listener = tokio::net::TcpListener::bind(addr).await?;
 
     axum::serve(listener, app).await?;
