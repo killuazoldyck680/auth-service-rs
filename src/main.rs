@@ -13,7 +13,9 @@ struct HealthResponse {
 }
 
 async fn health(axum::extract::State(state): axum::extract::State<AppState>) -> Result<axum::Json<HealthResponse>, axum::http::StatusCode> {
-    
+    sqlx::query("SELECT 1").execute(&state.db).await.map_err(|_| axum::http::StatusCode::SERVICE_UNAVAILABLE)?;
+
+    Ok(axum::Json(HealthResponse { status: "ok", db: "connected" }))
 }
 
 
@@ -32,6 +34,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let db = sqlx::postgres::PgPoolOptions::new().max_connections(10).connect(&database_url).await?;
 
     sqlx::query("SELECT 1").execute(&db).await?;
+
+    let state = AppState {db};
 
     axum::Router::new().route("/health", axum::routing::get(health)).with_state(state);
 
