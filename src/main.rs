@@ -12,6 +12,10 @@ struct HealthResponse {
     db: &'static str
 }
 
+async fn health(axum::extract::State(state): axum::extract::State<AppState>) -> Result<axum::Json<HealthResponse>, axum::http::StatusCode> {
+    
+}
+
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
