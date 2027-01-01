@@ -1,4 +1,15 @@
+use sqlx::PgPool;
 use tracing_subscriber::EnvFilter;
+
+#[derive(Clone)]
+struct AppState {
+    db: PgPool
+}
+
+struct HealthResponse {
+    status: &'static str,
+    db: &'static str
+}
 
 
 #[tokio::main]
