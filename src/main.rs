@@ -39,7 +39,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
    let app =  axum::Router::new().route("/health", axum::routing::get(health)).with_state(state);
 
-    std::net::SocketAddr::from(([0, 0, 0, 0], port))
+
+   let addr =  std::net::SocketAddr::from(([0, 0, 0, 0], port));
 
 
 
